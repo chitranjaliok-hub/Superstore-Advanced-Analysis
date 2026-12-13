@@ -2,11 +2,13 @@
 
 An interactive Tableau business intelligence project analyzing sales, profitability, discount impact, regional performance, customer segmentation, and pricing scenarios using the Sample Superstore dataset.
 
-https://public.tableau.com/views/SuperstoreAdvanced_17971871999590/SuperstoreSalesProfitabilityAnalysis?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+🔗 **[View Interactive Story on Tableau Public](https://public.tableau.com/views/SuperstoreAdvanced_17971871999590/SuperstoreSalesProfitabilityAnalysis?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)**
+
+---
 
 ## Project Overview
 
-This project transforms the Superstore dataset into an interactive business intelligence solution designed to help understand:
+This project transforms the Superstore dataset (**\$2.30M in sales**, **\$286.4K in profit**, **12.5% profit margin** across **793 customers**) into an interactive business intelligence solution designed to help understand:
 
 - Overall sales and profitability
 - Product and sub-category performance
@@ -15,8 +17,9 @@ This project transforms the Superstore dataset into an interactive business inte
 - Customer value and behavior
 - Potential profitability under different discount scenarios
 
-The analysis is presented through five interactive Tableau dashboards organized into a Tableau Story.
+The analysis is presented through five interactive Tableau dashboards organized into a **Tableau Story**.
 
+---
 
 ## Business Objectives
 
@@ -31,150 +34,139 @@ The project aims to answer key business questions:
 - What could happen to profitability under different discount scenarios?
 - What actions should management prioritize?
 
+---
+
 ## Dashboards
 
 ### 1. Sales & Profit Executive Dashboard
 
 Provides an executive-level overview of business performance through:
 
-- Total Sales KPI
-- Total Profit KPI
-- Profit Margin KPI
-- Metric relationship analysis
-- Dynamic metric selection
+- Total Sales KPI (**\$2.30M**)
+- Total Profit KPI (**\$286.40K**)
+- Profit Margin KPI (**12.5%**)
+- Dynamic parameter-driven scatter plot (`Profit vs Sales`, `Sales vs Discount`, `Quantity vs Discount`, `Discount vs Profit`)
+
+![Sales & Profit Executive Dashboard](Executive_Overview.png)
+
+---
 
 ### 2. Profitability & Discount Analysis
 
 Analyzes profitability at product and customer levels using:
 
-- Sub-category performance
-- Discount vs. profit analysis
-- Customer profitability analysis
-- Sub-category Pareto analysis
+- Sub-category profit performance
+- Discount vs. profit sensitivity analysis
+- Customer profitability bullet benchmarks (FIXED LOD)
+- Sub-category 80/20 Pareto revenue curve
+
+![Profitability & Discount Analysis](Profitability_Discount.png)
+
+---
 
 ### 3. Sales Growth & Regional Analysis
 
 Examines sales trends and geographical performance through:
 
-- Quarterly sales growth
-- Regional sales performance
-- State-level sales and profit map
-- Sales and profitability comparisons across regions
+- Quarterly sales growth (bars + QoQ growth % line)
+- Regional sales and profit performance comparison
+- Interactive US state-level sales and profit map
+
+![Sales Growth & Regional Analysis](<Sales Growth Analysis.png>)
+
+---
 
 ### 4. Discount Scenario Simulator
 
 An interactive what-if analysis that allows users to change the discount scenario and evaluate its potential effect on profitability.
 
-The scenario analysis indicates that around a 20% discount, scenario profit is close to the actual profit, while higher discount levels substantially reduce profitability.
+- Around a **20% flat discount**, scenario profit (**\$280K**) stays close to actual profit (**\$286K**, `-2.1%`), whereas a **30% flat discount** pushes the business into a net loss (**-\$6K**, `-102.1%`).
 
-Note: The scenario simulator is an assumption-based model intended to explore potential profitability outcomes under alternative discount levels.
+*Note: The scenario simulator is an assumption-based model intended to explore potential profitability outcomes under alternative discount levels.*
+
+![Discount Scenario Simulator](Discount_Scenario.png)
+
+---
 
 ### 5. Customer RFM Analysis
 
-Uses Recency, Frequency, and Monetary Value (RFM) to segment customers based on purchasing behavior.
+Uses Recency, Frequency, and Monetary Value (RFM) quintile scoring to segment customers based on purchasing behavior:
 
-The analysis identifies five customer segments:
+- **Champions** (`16.0%` of customers) and **Loyal Customers** (`35.1%`) together represent **51.1% of the customer base** and generate **76.6% of total company profit**.
+- **Potential Loyalists** (`27.9%`), **At Risk** (`12.9%`), and **Lost Customers** (`8.2%`) highlight targeted upsell and win-back opportunities.
 
-- Champions
-- Loyal Customers
-- Potential Loyalists
-- At Risk
-- Lost Customers
+![Customer RFM Analysis](Customer_RFM.png)
 
-The dashboard also allows users to interact with customer segments and examine their profitability and underlying RFM profiles.
+---
 
 ## Key Business Insights
 
 ### 1. Protect profitability from excessive discounting
 
-Discounting should be used selectively and its impact on profit should be monitored rather than focusing only on sales growth.
+Discounting should be used selectively (capping blanket markdowns below ~20%) and monitored for margin erosion—especially in `Tables` and `Bookcases`.
 
 ### 2. Prioritize high-value customers
 
-Champions and Loyal Customers represent valuable customer groups that should receive strong retention and relationship-building strategies.
+Champions and Loyal Customers generate over three-quarters of total profit and should receive strong retention and VIP engagement strategies.
 
 ### 3. Develop Potential Loyalists
 
-Customers showing promising purchasing behavior can be targeted with personalized offers designed to increase frequency and long-term value.
+Customers showing promising purchasing behavior (`27.9%` of the base) can be targeted with personalized bundles and offers to increase order frequency.
 
 ### 4. Address At Risk and Lost Customers selectively
 
-Re-engagement strategies can be considered where the potential customer value justifies the effort.
+Win-back campaigns should focus on high-potential At Risk buyers while avoiding steep margin-eroding discounts on unprofitable segments.
 
 ### 5. Investigate regional and sub-category differences
 
-Regional and profitability analyses can help identify where sales growth translates into healthy profit and where it does not.
+Central region lags behind South in total profit (`$39.7K` vs. `$46.7K`) despite higher sales (`$501.2K` vs. `$391.7K`), driven by heavy discounting in states like Texas and Illinois.
 
 ### 6. Use scenario analysis for pricing decisions
 
-The discount simulator can support management decisions by showing potential profitability consequences before changing discount policies.
+The discount simulator supports management decisions by quantifying exact monthly and overall profit impacts before rolling out new discount policies.
+
+---
 
 ## Advanced Tableau Techniques
 
 This project demonstrates:
 
-- Interactive dashboards
-- Tableau Story Book
-- Calculated fields
-- Level of Detail (LOD) expressions
-- Table calculations
-- Percentile-based RFM scoring
+- Interactive dashboards & Tableau Story
+- Calculated fields & Row-level what-if modeling
+- Level of Detail (FIXED LOD) expressions
+- Table calculations (Running Total, Percent of Total, QoQ Difference)
+- Percentile-based RFM quintile scoring
 - Customer segmentation
-- Parameters
-- What-if / scenario analysis
-- Set actions
-- Filter actions
-- Dynamic metric selection
-- Dual-axis charts
-- Trend lines
-- Pareto analysis
-- Geographic visualization
-- KPI dashboards
+- Dynamic metric-selector parameters
+- Interactive dashboard filter actions
+- Dual-axis bullet & combo charts
+- Trend lines & 80/20 Pareto analysis
+- Geospatial visualization & KPI cards
+
+---
 
 ## Tools & Technologies
 
-- Tableau Desktop
-- Tableau Calculated Fields
-- Tableau Parameters
-- LOD Expressions
-- Table Calculations
-- Tableau Dashboard Actions
+- Tableau Desktop / Tableau Public
+- Tableau Calculated Fields & Parameters
+- LOD Expressions & Table Calculations
+- Tableau Dashboard Filter Actions
 - Sample Superstore Dataset
 
-## Skills Demonstrated
-
-- Tableau
-- Business Intelligence
-- Data Visualization
-- Sales Analytics
-- Profitability Analysis
-- Customer Segmentation
-- RFM Analysis
-- Scenario Analysis
-- What-If Analysis
-- LOD Expressions
-- Table Calculations
-- Parameters
-- Filter Actions
-- KPI Dashboards
-- Geospatial Analysis
-- Pareto Analysis
-- Business Insights
+---
 
 ## 📁 Project Structure
 
 ```text
-
 Superstore-Advanced-Analysis/
 │
 ├── README.md
+├── Executive_Overview.png
+├── Profitability_Discount.png
+├── Sales Growth Analysis.png
+├── Discount_Scenario.png
+├── Customer_RFM.png
 │
-├── Tableau/
-│   └── Superstore_Advanced_Analysis.twbx
-│
-└── Screenshots/
-    ├── Executive_Overview.png
-    ├── Profitability_Discount.png
-    ├── Sales_Growth_Regional.png
-    ├── Discount_Scenario.png
-    └── Customer_RFM.png
+└── Tableau/
+    └── Superstore-Advanced-Analysis.twbx
+```
